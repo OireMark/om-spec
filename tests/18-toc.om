@@ -9,12 +9,122 @@ Tests for Section 18 of the specification.
 
 h2. Basics
 
-h3. All headings {#toc-basic}
+h3. Two highest levels {#toc-basic}
+[code om]
+[toc]
+
+h2. Install
+h3. Windows
+h4. Silent mode
+h2. Use
+[/code]
+[code html]
+<nav class="toc">
+<ol>
+<li><a href="#install">Install</a>
+<ol>
+<li><a href="#windows">Windows</a></li>
+</ol>
+</li>
+<li><a href="#use">Use</a></li>
+</ol>
+</nav>
+<h2 id="install">Install</h2>
+<h3 id="windows">Windows</h3>
+<h4 id="silent-mode">Silent mode</h4>
+<h2 id="use">Use</h2>
+[/code]
+
+h3. The only h1 at the beginning is the title {#toc-title-heading}
+It is left out, and its level is not one of the two.
 [code om]
 [toc]
 
 h1. Guide
 h2. Install
+h3. Windows
+h4. Silent mode
+[/code]
+[code html]
+<nav class="toc">
+<ol>
+<li><a href="#install">Install</a>
+<ol>
+<li><a href="#windows">Windows</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<h1 id="guide">Guide</h1>
+<h2 id="install">Install</h2>
+<h3 id="windows">Windows</h3>
+<h4 id="silent-mode">Silent mode</h4>
+[/code]
+
+h3. Several h1 headings are listed {#toc-several-h1}
+[code om]
+[toc]
+
+h1. Part one
+h2. Chapter
+h3. Section
+h1. Part two
+[/code]
+[code html]
+<nav class="toc">
+<ol>
+<li><a href="#part-one">Part one</a>
+<ol>
+<li><a href="#chapter">Chapter</a></li>
+</ol>
+</li>
+<li><a href="#part-two">Part two</a></li>
+</ol>
+</nav>
+<h1 id="part-one">Part one</h1>
+<h2 id="chapter">Chapter</h2>
+<h3 id="section">Section</h3>
+<h1 id="part-two">Part two</h1>
+[/code]
+
+h3. A single h1 after another heading is not a title {#toc-late-h1}
+[code om]
+[toc]
+
+h2. Preface
+h1. Guide
+h3. Detail
+[/code]
+[code html]
+<nav class="toc">
+<ol>
+<li><a href="#preface">Preface</a></li>
+<li><a href="#guide">Guide</a></li>
+</ol>
+</nav>
+<h2 id="preface">Preface</h2>
+<h1 id="guide">Guide</h1>
+<h3 id="detail">Detail</h3>
+[/code]
+
+h3. A document with only its title {#toc-only-title}
+[code om]
+[toc]
+
+h1. Guide
+[/code]
+[code html]
+<nav class="toc"></nav>
+<h1 id="guide">Guide</h1>
+[/code]
+
+h3. All headings {#toc-all}
+[code om]
+[toc 1-6]
+
+h1. Guide
+h2. Install
+h3. Windows
 h2. Use
 [/code]
 [code html]
@@ -22,7 +132,11 @@ h2. Use
 <ol>
 <li><a href="#guide">Guide</a>
 <ol>
-<li><a href="#install">Install</a></li>
+<li><a href="#install">Install</a>
+<ol>
+<li><a href="#windows">Windows</a></li>
+</ol>
+</li>
 <li><a href="#use">Use</a></li>
 </ol>
 </li>
@@ -30,6 +144,7 @@ h2. Use
 </nav>
 <h1 id="guide">Guide</h1>
 <h2 id="install">Install</h2>
+<h3 id="windows">Windows</h3>
 <h2 id="use">Use</h2>
 [/code]
 
