@@ -252,7 +252,7 @@ lang: en
 h2. One
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#one">One</a></li>
 </ol>
