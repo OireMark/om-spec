@@ -19,7 +19,7 @@ h4. Silent mode
 h2. Use
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#install">Install</a>
 <ol>
@@ -46,7 +46,7 @@ h3. Windows
 h4. Silent mode
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#install">Install</a>
 <ol>
@@ -71,7 +71,7 @@ h3. Section
 h1. Part two
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#part-one">Part one</a>
 <ol>
@@ -96,7 +96,7 @@ h1. Guide
 h3. Detail
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#preface">Preface</a></li>
 <li><a href="#guide">Guide</a></li>
@@ -114,7 +114,7 @@ h3. A document with only its title {#toc-only-title}
 h1. Guide
 [/code]
 [code html]
-<nav class="toc"></nav>
+<nav class="toc" role="doc-toc"></nav>
 <h1 id="guide">Guide</h1>
 [/code]
 
@@ -128,7 +128,7 @@ h3. Windows
 h2. Use
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#guide">Guide</a>
 <ol>
@@ -159,7 +159,7 @@ h4. Details
 h2. Use
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#install">Install</a>
 <ol>
@@ -183,7 +183,7 @@ h3. Custom heading IDs are used in links {#toc-custom-id}
 h2. Setup {#install}
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#install">Setup</a></li>
 </ol>
@@ -200,7 +200,7 @@ h3. Title {#toc-title}
 h2. One
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">Contents</p>
 <ol>
 <li><a href="#one">One</a></li>
@@ -217,7 +217,7 @@ h1. Book
 h2. Chapter
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">Contents</p>
 <ol>
 <li><a href="#chapter">Chapter</a></li>
@@ -234,7 +234,7 @@ h3. A heading slug avoids the earlier table of contents ID {#toc-id-collision}
 h2. Toc 1
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">Contents</p>
 <ol>
 <li><a href="#toc-1-2">Toc 1</a></li>
@@ -252,12 +252,12 @@ h3. Untitled tables of contents do not use up IDs {#toc-id-untitled-skipped}
 h2. One
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#one">One</a></li>
 </ol>
 </nav>
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">Contents</p>
 <ol>
 <li><a href="#one">One</a></li>
@@ -273,7 +273,7 @@ h3. Inline formatting in the title {#toc-title-formatting}
 h2. One
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1"><strong>Contents</strong></p>
 <ol>
 <li><a href="#one">One</a></li>
@@ -289,7 +289,7 @@ h3. A first word with letters is a title, not a range {#toc-title-not-range}
 h2. One
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">2-hour guide</p>
 <ol>
 <li><a href="#one">One</a></li>
@@ -307,7 +307,7 @@ h3. No headings, with a title {#toc-empty-titled}
 Just text.
 [/code]
 [code html]
-<nav class="toc" aria-labelledby="toc-1">
+<nav class="toc" role="doc-toc" aria-labelledby="toc-1">
 <p class="toc-title" id="toc-1">Contents</p>
 </nav>
 <p>Just text.</p>
@@ -320,7 +320,7 @@ h3. No headings, without a title {#toc-empty-untitled}
 Just text.
 [/code]
 [code html]
-<nav class="toc"></nav>
+<nav class="toc" role="doc-toc"></nav>
 <p>Just text.</p>
 [/code]
 
@@ -331,7 +331,7 @@ h3. No heading in the range {#toc-empty-range}
 h2. Only level two
 [/code]
 [code html]
-<nav class="toc"></nav>
+<nav class="toc" role="doc-toc"></nav>
 <h2 id="only-level-two">Only level two</h2>
 [/code]
 
@@ -344,7 +344,7 @@ h2. Hidden
 [/more]
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#hidden">Hidden</a></li>
 </ol>
@@ -366,7 +366,7 @@ h4. B
 h2. C
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#a">A</a>
 <ol>
@@ -389,7 +389,7 @@ h3. A
 h2. B
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#a">A</a></li>
 <li><a href="#b">B</a></li>
@@ -408,7 +408,7 @@ h3. Inline formatting is kept {#toc-formatting}
 h2. Using *bold* text
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#using-bold-text">Using <strong>bold</strong> text</a></li>
 </ol>
@@ -423,7 +423,7 @@ h3. Links are reduced to their text {#toc-link-text}
 h2. About [OireMark]:https://example.com
 [/code]
 [code html]
-<nav class="toc">
+<nav class="toc" role="doc-toc">
 <ol>
 <li><a href="#about-oiremark">About OireMark</a></li>
 </ol>
