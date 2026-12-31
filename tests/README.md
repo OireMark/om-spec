@@ -24,6 +24,7 @@ A case contains, in this order:
 1. **Options** (optional), as a short definition list. Each `; key` line is followed by one `: value` line.
    - `; profile` — the parser profile to use: `inline`, `basic`, `standard` or `full`. Default: `full`.
    - `; backlink` — the configured footnote back-link symbol. Default: `↩`.
+   - `; task-label` — the configured name of task checkboxes. Default: `📝`.
 2. **Input**, exactly one of:
    - `[code om]` — the OireMark input, as UTF-8 text.
    - `[code hex]` — the input as hexadecimal bytes separated by whitespace. Used when the test depends on bytes a text file can't hold reliably: a BOM, invalid UTF-8, CR or CRLF line endings, trailing spaces, tabs.
@@ -55,4 +56,4 @@ Expected output is a fragment (the content of `<body>`), pretty-printed for read
 3. Inside `<pre>`, compare text exactly.
 4. Compare the trees: element names, attribute sets (order ignored, values exact), and text. Character references are compared after decoding, so `&nbsp;` and a literal U+00A0 are equal.
 
-`[meta]` only affects the document wrapper (`<html lang>`, `<title>`), which fragment output doesn't have. A document containing only `[meta]` produces empty output.
+The `lang`, `title` and `author` keys of `[meta]` only affect the document wrapper (`<html lang>`, `<title>`), which fragment output doesn't have. `task-label` does show in the fragment, in the names of task checkboxes. A document containing only `[meta]` produces empty output.

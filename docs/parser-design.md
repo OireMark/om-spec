@@ -49,7 +49,7 @@ For each line:
 3. **Check the profile** for the construct found. A disallowed feature raises `feature-not-in-profile` here.
 4. **Check nesting** against the innermost container's allow-list (spec Section 21).
 5. **Apply it:** continue the open leaf, close it, open a new block, or close a container.
-6. **Parse the inline content** of the line immediately (see Inline Parsing).
+6. **Parse the inline content** of the line immediately (see Inline Parsing). For a list item, first take a task box off the front of its content: exactly `[ ]` or `[x]`, followed by a space and more content (spec Section 9). Continuation lines are not checked for one.
 
 #### Line Classification
 
@@ -126,7 +126,7 @@ Unicode character tables differ slightly between platform versions. For letters 
 
 ### 7. Render
 
-A separate HTML renderer walks the finished tree. It is the only code that produces HTML, and it escapes all text and attribute values (`&`, `<`, `>`, `"`). Because of the tree, other renderers (plain text, EPUB, terminal) can be added later without touching the parser.
+A separate HTML renderer walks the finished tree. It is the only code that produces HTML, and it escapes all text and attribute values (`&`, `<`, `>`, `"`). It names every task checkbox with the first non-blank value of: `task-label` from the document's meta values, the configured task label, `📝`. Because of the tree, other renderers (plain text, EPUB, terminal) can be added later without touching the parser.
 
 ## Inline Parsing
 
@@ -175,7 +175,7 @@ Every node records the line it starts on.
 | `Heading` | level, custom ID or none, generated ID, inline content |
 | `Paragraph` | inline content (lines separated by `LineBreak`) |
 | `List` | ordered or not, start number, type hint, items |
-| `ListItem` | explicit value or none, inline content, nested lists |
+| `ListItem` | explicit value or none, task state (none, open or done), inline content, nested lists |
 | `DefinitionList` | entries: terms, short definitions, long `[def]` definitions |
 | `Table` | header row or none, rows of cells (header or data, scope, colspan, rowspan, alignment, inline content) |
 | `CodeBlock` | language or none, literal text |
@@ -210,7 +210,7 @@ Use the same names everywhere, adapted to each language's conventions:
 
 Core operations:
 
-- **Create** a parser with a profile or a custom feature set (default: `full`), plus options: the footnote back-link symbol (default `↩`), and any off-by-default extras the spec allows (typographic replacement, opening web links in a new window).
+- **Create** a parser with a profile or a custom feature set (default: `full`), plus options: the footnote back-link symbol (default `↩`), the task checkbox label (default `📝`), and any off-by-default extras the spec allows (typographic replacement, opening web links in a new window).
 - **`parse(input)`** returns the `Document` tree, or raises the first error.
 - **`toHtml(input)`** is a shortcut that parses and renders, returning the HTML and the warnings.
 - **`HtmlRenderer.render(document)`** renders a tree.
@@ -222,7 +222,7 @@ The parser keeps no state between calls, so one instance can be reused and share
 Every implementation ships a runner for the shared suite:
 
 1. Read the `.om` files in `tests/` and extract the cases as `tests/README.md` describes. This needs only line matching, not an OireMark parser.
-2. For each case, configure the parser from the options (`profile`, `backlink`), parse the input (decoded from hex if needed), and compare: the HTML per the README's comparison rules, or the error ID and line exactly. Check that every listed warning was emitted.
+2. For each case, configure the parser from the options (`profile`, `backlink`, `task-label`), parse the input (decoded from hex if needed), and compare: the HTML per the README's comparison rules, or the error ID and line exactly. Check that every listed warning was emitted.
 3. Report each failure with the case ID, so it can be found in the suite.
 
 Include the spec repository as a pinned dependency (a git submodule, or a copy at a recorded commit). An implementation then states exactly which version of the spec and tests it passes.
