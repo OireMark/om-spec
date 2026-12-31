@@ -685,3 +685,284 @@ h3. Tables are allowed in the standard profile {#tables-profile-standard}
   </tbody>
 </table>
 [/code]
+
+h2. Several header rows
+
+h3. Two header rows with spans {#tables-header-two-rows}
+[code om]
+||{x2} Day ||{2} Morning ||{2} Evening ||
+|| Opens || Closes || Opens || Closes ||
+|| Monday | 9:00 | 12:00 | 14:00 | 18:00 |
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><th scope="col" rowspan="2">Day</th><th scope="col" colspan="2">Morning</th><th scope="col" colspan="2">Evening</th></tr>
+    <tr><th scope="col">Opens</th><th scope="col">Closes</th><th scope="col">Opens</th><th scope="col">Closes</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Monday</th><td>9:00</td><td>12:00</td><td>14:00</td><td>18:00</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Two header rows and nothing else {#tables-header-two-rows-only}
+[code om]
+|| A ||
+|| B ||
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><th scope="col">A</th></tr>
+    <tr><th scope="col">B</th></tr>
+  </thead>
+</table>
+[/code]
+
+h3. A row span from the header into the body is an error {#tables-header-rowspan-into-body}
+[code om]
+||{x3} A || B ||
+|| C ||
+| d |
+[/code]
+[code error]
+invalid-span 1
+[/code]
+
+h3. Alignment in the second header row {#tables-header-align-lower}
+[code om]
+||{2} Group || C ||
+|| A ||> B || D ||
+| a | b | d |
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><th scope="col" colspan="2">Group</th><th scope="col">C</th></tr>
+    <tr><th scope="col">A</th><th scope="col" style="text-align: right">B</th><th scope="col">D</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>a</td><td style="text-align: right">b</td><td>d</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. A lower header row replaces the alignment {#tables-header-align-replaced}
+[code om]
+||><{2} Group ||
+|| A ||> B ||
+| a | b |
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><th scope="col" style="text-align: center" colspan="2">Group</th></tr>
+    <tr><th scope="col" style="text-align: center">A</th><th scope="col" style="text-align: right">B</th></tr>
+  </thead>
+  <tbody>
+    <tr><td style="text-align: center">a</td><td style="text-align: right">b</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h2. Empty header cells
+
+h3. Empty corner cell {#tables-header-empty-corner}
+[code om]
+|| || Monday || Tuesday ||
+|| Morning | Yoga | Chess |
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><td></td><th scope="col">Monday</th><th scope="col">Tuesday</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Morning</th><td>Yoga</td><td>Chess</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Empty row header {#tables-header-empty-row}
+[code om]
+|| Day || Opens ||
+|| | 9:00 |
+[/code]
+[code html]
+<table>
+  <thead>
+    <tr><th scope="col">Day</th><th scope="col">Opens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td></td><td>9:00</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h2. Captions
+
+h3. Caption {#tables-caption}
+[code om]
+[table Opening hours]
+|| Day || Opens ||
+| Monday | 9:00 |
+[/table]
+[/code]
+[code html]
+<table>
+  <caption>Opening hours</caption>
+  <thead>
+    <tr><th scope="col">Day</th><th scope="col">Opens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Monday</td><td>9:00</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Caption without a header row {#tables-caption-no-header}
+[code om]
+[table Pairs]
+| a | b |
+[/table]
+[/code]
+[code html]
+<table>
+  <caption>Pairs</caption>
+  <tbody>
+    <tr><td>a</td><td>b</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Formatting in the caption {#tables-caption-formatting}
+[code om]
+[table *Opening* hours]
+|| Day || Opens ||
+| Monday | 9:00 |
+[/table]
+[/code]
+[code html]
+<table>
+  <caption><strong>Opening</strong> hours</caption>
+  <thead>
+    <tr><th scope="col">Day</th><th scope="col">Opens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Monday</td><td>9:00</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Blank lines and comments around the rows {#tables-caption-blank-lines}
+[code om]
+[table Opening hours]
+
+[comment]
+Check these.
+[/comment]
+|| Day || Opens ||
+| Monday | 9:00 |
+
+[/table]
+[/code]
+[code html]
+<table>
+  <caption>Opening hours</caption>
+  <thead>
+    <tr><th scope="col">Day</th><th scope="col">Opens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Monday</td><td>9:00</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. Missing caption is an error {#tables-caption-missing}
+[code om]
+[table]
+| a |
+[/table]
+[/code]
+[code error]
+table-without-title 1
+[/code]
+
+h3. No table in the block is an error {#tables-caption-no-rows}
+[code om]
+Text.
+
+[table Empty]
+[/table]
+[/code]
+[code error]
+table-without-rows 3
+[/code]
+
+h3. Text in the block is an error {#tables-caption-text}
+[code om]
+[table Hours]
+Text.
+| a |
+[/table]
+[/code]
+[code error]
+invalid-nesting 2
+[/code]
+
+h3. Text after the rows is an error {#tables-caption-text-after}
+[code om]
+[table Hours]
+| a |
+Text.
+[/table]
+[/code]
+[code error]
+invalid-nesting 3
+[/code]
+
+h3. A second table is an error {#tables-caption-second-table}
+[code om]
+[table Hours]
+| a |
+
+| b |
+[/table]
+[/code]
+[code error]
+invalid-nesting 4
+[/code]
+
+h3. Unclosed block {#tables-caption-unclosed}
+[code om]
+[table Hours]
+| a |
+[/code]
+[code error]
+unclosed-block 1
+[/code]
+
+h3. Not allowed in a note {#tables-caption-in-note}
+[code om]
+[note]
+[table Hours]
+| a |
+[/table]
+[/note]
+[/code]
+[code error]
+invalid-nesting 2
+[/code]
+
+h3. Not allowed in the basic profile {#tables-caption-profile-basic}
+; profile
+: basic
+[code om]
+[table Hours]
+| a |
+[/table]
+[/code]
+[code error]
+feature-not-in-profile 1
+[/code]

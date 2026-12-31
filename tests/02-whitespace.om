@@ -355,3 +355,125 @@ def hello():
     print("Hello")
 </code></pre>
 [/code]
+
+h2. Whitespace After Markers
+
+h3. Several spaces after list markers {#whitespace-marker-list}
+[code om]
+*       One
+**  Nested
+*  Two
+[/code]
+[code html]
+<ul>
+  <li>One
+    <ul>
+      <li>Nested</li>
+    </ul>
+  </li>
+  <li>Two</li>
+</ul>
+[/code]
+
+h3. Several spaces after a number and a style hint {#whitespace-marker-numbered}
+[code om]
+#(A)   One
+2.   Two
+[/code]
+[code html]
+<ol type="A">
+  <li>One</li>
+  <li>Two</li>
+</ol>
+[/code]
+
+h3. Tab after a list marker {#whitespace-marker-tab}
+The input is `*`, a tab, then `Item`.
+[code hex]
+2A 09 49 74 65 6D
+[/code]
+[code html]
+<ul>
+  <li>Item</li>
+</ul>
+[/code]
+
+h3. Several spaces after a heading marker {#whitespace-marker-heading}
+[code om]
+h2.    Title
+[/code]
+[code html]
+<h2 id="title">Title</h2>
+[/code]
+
+h3. Tab after a heading marker {#whitespace-marker-heading-tab}
+The input is `h2.`, a tab, then `Title`.
+[code hex]
+68 32 2E 09 54 69 74 6C 65
+[/code]
+[code html]
+<h2 id="title">Title</h2>
+[/code]
+
+h3. Several spaces after definition markers {#whitespace-marker-definition}
+[code om]
+;   Term
+:   Definition
+[/code]
+[code html]
+<dl>
+  <dt>Term</dt>
+  <dd>Definition</dd>
+</dl>
+[/code]
+
+h3. Several spaces after a short quote marker {#whitespace-marker-quote}
+[code om]
+>    Quoted.
+[/code]
+[code html]
+<blockquote>
+  <p>Quoted.</p>
+</blockquote>
+[/code]
+
+h3. Several spaces before the title of a note {#whitespace-marker-tag-title}
+[code om]
+[note    Mind the gap]
+Text.
+[/note]
+[/code]
+[code html]
+<div role="note" class="note" aria-labelledby="note-1">
+  <p class="note-title" id="note-1">Mind the gap</p>
+  <p>Text.</p>
+</div>
+[/code]
+
+h3. Several spaces before a language code {#whitespace-marker-lang}
+[code om]
+Say [lang   fr]bonjour[/lang].
+[/code]
+[code html]
+<p>Say <span lang="fr">bonjour</span>.</p>
+[/code]
+
+h3. An escaped space after a marker is text {#whitespace-marker-escaped}
+[code om]
+* \ Milk
+[/code]
+[code html]
+<ul>
+  <li>&nbsp;Milk</li>
+</ul>
+[/code]
+
+h3. Whitespace later in the line is kept {#whitespace-marker-inner}
+[code om]
+*   two  spaces
+[/code]
+[code html]
+<ul>
+  <li>two  spaces</li>
+</ul>
+[/code]

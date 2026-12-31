@@ -56,4 +56,4 @@ Expected output is a fragment (the content of `<body>`), pretty-printed for read
 3. Inside `<pre>`, compare text exactly.
 4. Compare the trees: element names, attribute sets (order ignored, values exact), and text. Character references are compared after decoding, so `&nbsp;` and a literal U+00A0 are equal.
 
-The `lang`, `title` and `author` keys of `[meta]` only affect the document wrapper (`<html lang>`, `<title>`), which fragment output doesn't have. `task-label` does show in the fragment, in the names of task checkboxes. A document containing only `[meta]` produces empty output.
+The `title` and `author` keys of `[meta]` only affect the document wrapper, which fragment output doesn't have. `lang` mostly does too (`<html lang>`), but it also decides which `[lang]` spans and blocks in the fragment get a `dir` attribute. `task-label` shows in the fragment, in the names of task checkboxes. A document containing only `[meta]` produces empty output.

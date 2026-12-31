@@ -262,3 +262,93 @@ Bonjour.
   <p>Bonjour.</p>
 </div>
 [/code]
+
+h2. Text direction
+
+h3. Right-to-left span {#lang-dir-span}
+[code om]
+The word [lang he]שלום[/lang] means peace.
+[/code]
+[code html]
+<p>The word <span lang="he" dir="rtl">שלום</span> means peace.</p>
+[/code]
+
+h3. Right-to-left block {#lang-dir-block}
+[code om]
+[lang ar]
+سلام
+[/lang]
+[/code]
+[code html]
+<div lang="ar" dir="rtl">
+  <p>سلام</p>
+</div>
+[/code]
+
+h3. Left-to-right span in a right-to-left document {#lang-dir-meta}
+[code om]
+[meta]
+lang: he
+[/meta]
+
+שלום [lang fr]Bonjour[/lang]
+[/code]
+[code html]
+<p>שלום <span lang="fr" dir="ltr">Bonjour</span></p>
+[/code]
+
+h3. Same direction as the document {#lang-dir-meta-same}
+[code om]
+[meta]
+lang: he
+[/meta]
+
+שלום [lang ar]سلام[/lang]
+[/code]
+[code html]
+<p>שלום <span lang="ar">سلام</span></p>
+[/code]
+
+h3. The innermost enclosing language counts {#lang-dir-nested}
+[code om]
+[lang he]
+שלום [lang en]Hello [lang ar]سلام[/lang][/lang]
+[/lang]
+[/code]
+[code html]
+<div lang="he" dir="rtl">
+  <p>שלום <span lang="en" dir="ltr">Hello <span lang="ar" dir="rtl">سلام</span></span></p>
+</div>
+[/code]
+
+h3. A right-to-left script subtag {#lang-dir-script}
+[code om]
+A [lang az-Arab]سلام[/lang] and [lang az]salam[/lang]
+[/code]
+[code html]
+<p>A <span lang="az-Arab" dir="rtl">سلام</span> and <span lang="az">salam</span></p>
+[/code]
+
+h3. A left-to-right script subtag {#lang-dir-script-latin}
+[code om]
+Say [lang he-Latn]shalom[/lang].
+[/code]
+[code html]
+<p>Say <span lang="he-Latn">shalom</span>.</p>
+[/code]
+
+h3. A region does not change the direction {#lang-dir-region}
+[code om]
+A [lang ar-EG]سلام[/lang].
+[/code]
+[code html]
+<p>A <span lang="ar-EG" dir="rtl">سلام</span>.</p>
+[/code]
+
+h3. Letter case is ignored {#lang-dir-case}
+[code om]
+A [lang HE]שלום[/lang].
+[/code]
+[code html]
+<p>A <span lang="HE" dir="rtl">שלום</span>.</p>
+[/code]

@@ -503,3 +503,495 @@ h3. Only the scheme counts, not the word elsewhere in the URL {#links-unsafe-wor
 <p><a href="https://example.com/javascript:intro">Tutorial</a><br>
 <a href="/javascript:basics">Guide</a></p>
 [/code]
+
+h2. No Links Inside Links
+
+h3. A link in link text is an error {#links-nested}
+[code om]
+Text.
+[See [the docs]:https://example.com/docs]:https://example.com
+[/code]
+[code error]
+nested-link 2
+[/code]
+
+h3. A self-link in link text is an error {#links-nested-self}
+[code om]
+[See [https://example.com/docs]]:https://example.com
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. A formatted link in link text is an error {#links-nested-formatted}
+[code om]
+[See *[the docs]:/docs*]:https://example.com
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. A footnote reference in link text is an error {#links-nested-footnote}
+[code om]
+[Smith 2020[fn1]]:https://example.com
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. An undefined footnote reference in link text is an error too {#links-nested-footnote-undefined}
+[code om]
+[Smith 2020[fn1]]:https://example.com
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. A link in a linked quote author is an error {#links-nested-quote-author}
+[code om]
+[quote [Wilde]:/wilde]:https://example.com
+Text.
+[/quote]
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. A footnote reference in an expandable title is an error {#links-nested-more-title}
+[code om]
+[more Details[fn1]]
+Text.
+[/more]
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code error]
+nested-link 1
+[/code]
+
+h3. Other brackets in link text are text {#links-nested-brackets}
+[code om]
+[See [1]]:https://example.com
+[/code]
+[code html]
+<p><a href="https://example.com">See [1]</a></p>
+[/code]
+
+h3. A URL ends before a footnote reference {#links-url-ends-at-footnote}
+[code om]
+[Smith 2020]:https://example.com/smith[fn1] agrees.
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<p><a href="https://example.com/smith">Smith 2020</a><sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup> agrees.</p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h2. Named Addresses
+
+h3. Named address {#links-named}
+[code om]
+Read [the user guide]:[guide] before you start.
+
+[links]
+guide: https://example.com/guide
+[/links]
+[/code]
+[code html]
+<p>Read <a href="https://example.com/guide">the user guide</a> before you start.</p>
+[/code]
+
+h3. One name used twice, punctuation after it {#links-named-twice}
+[code om]
+See [this]:[guide], then [that]:[guide].
+
+[links]
+guide: https://example.com/guide
+[/links]
+[/code]
+[code html]
+<p>See <a href="https://example.com/guide">this</a>, then <a href="https://example.com/guide">that</a>.</p>
+[/code]
+
+h3. A number is a valid name {#links-named-number}
+[code om]
+See [the study]:[1].
+
+[links]
+1: https://example.com/study
+[/links]
+[/code]
+[code html]
+<p>See <a href="https://example.com/study">the study</a>.</p>
+[/code]
+
+h3. A tag name is a valid name {#links-named-tag-name}
+[code om]
+See [the remark]:[note].
+
+[links]
+note: /remark
+[/links]
+[/code]
+[code html]
+<p>See <a href="/remark">the remark</a>.</p>
+[/code]
+
+h3. Addresses are normalized {#links-named-normalized}
+[code om]
+[Site]:[site] and [mail]:[mail]
+
+[links]
+site: www.example.com
+mail: hello@example.com
+[/links]
+[/code]
+[code html]
+<p><a href="https://www.example.com">Site</a> and <a href="mailto:hello@example.com">mail</a></p>
+[/code]
+
+h3. Nothing is removed from the end of a named address {#links-named-no-stripping}
+[code om]
+[Version]:[v]
+
+[links]
+v: https://example.com/v1.
+[/links]
+[/code]
+[code html]
+<p><a href="https://example.com/v1.">Version</a></p>
+[/code]
+
+h3. Whitespace, blank lines and comments in the block {#links-named-whitespace}
+[code om]
+[A]:[a] [B]:[b]
+
+[links]
+a:     /a
+
+[comment]
+Not an address.
+[/comment]
+b:/b
+[/links]
+[/code]
+[code html]
+<p><a href="/a">A</a> <a href="/b">B</a></p>
+[/code]
+
+h3. Named image addresses {#links-named-image}
+[code om]
+![Logo]:[logo] ![Logo]{300}:[logo]
+
+[links]
+logo: /logo.png
+[/links]
+[/code]
+[code html]
+<p><img src="/logo.png" alt="Logo"> <img src="/logo.png" alt="Logo" width="300"></p>
+[/code]
+
+h3. Linked image with named addresses {#links-named-linked-image}
+[code om]
+[![Logo]:[logo]]:[home]
+
+[links]
+logo: /logo.png
+home: /
+[/links]
+[/code]
+[code html]
+<p><a href="/"><img src="/logo.png" alt="Logo"></a></p>
+[/code]
+
+h3. Named quote source {#links-named-quote}
+[code om]
+[quote Oscar Wilde]:[wilde]
+Text.
+[/quote]
+
+[links]
+wilde: https://example.com/wilde
+[/links]
+[/code]
+[code html]
+<figure class="quote">
+  <blockquote cite="https://example.com/wilde">
+    <p>Text.</p>
+  </blockquote>
+  <figcaption><a href="https://example.com/wilde">Oscar Wilde</a></figcaption>
+</figure>
+[/code]
+
+h3. Undefined name {#links-named-undefined}
+[code om]
+Read [the *guide*]:[guide].
+[/code]
+[code html]
+<p>Read [the <strong>guide</strong>]:[guide].</p>
+[/code]
+[code warnings]
+link-undefined 1
+[/code]
+
+h3. Undefined quote source {#links-named-quote-undefined}
+[code om]
+[quote]:[wilde]
+Text.
+[/quote]
+[/code]
+[code html]
+<blockquote>
+  <p>Text.</p>
+</blockquote>
+[/code]
+[code warnings]
+link-undefined 1
+[/code]
+
+h3. Unused name {#links-named-unused}
+[code om]
+Text.
+
+[links]
+guide: https://example.com/guide
+[/links]
+[/code]
+[code html]
+<p>Text.</p>
+[/code]
+[code warnings]
+link-unused 4
+[/code]
+
+h3. An uppercase name is not a name {#links-named-uppercase}
+[code om]
+[Text]:[Guide]
+[/code]
+[code html]
+<p>[Text]:[Guide]</p>
+[/code]
+
+h3. A footnote reference after a colon is not a name {#links-named-footnote}
+[code om]
+[Smith]:[fn1]
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<p>[Smith]:<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup></p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. Named address in a footnote, block after the footnotes {#links-named-after-footnotes}
+[code om]
+Claim[fn1].
+
+[fn]
+1. See [the guide]:[guide].
+[/fn]
+
+[links]
+guide: https://example.com/guide
+[/links]
+[/code]
+[code html]
+<p>Claim<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup>.</p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">See <a href="https://example.com/guide">the guide</a>. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. Block before the footnotes {#links-named-before-footnotes}
+[code om]
+[Guide]:[guide][fn1]
+
+[links]
+guide: https://example.com/guide
+[/links]
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<p><a href="https://example.com/guide">Guide</a><sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup></p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. A name defined twice is an error {#links-named-duplicate}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: https://example.com/guide
+guide: /other
+[/links]
+[/code]
+[code error]
+duplicate-link-name 5
+[/code]
+
+h3. A line that is not an address is an error {#links-named-invalid-line}
+[code om]
+[Guide]:[guide]
+
+[links]
+Just text
+[/links]
+[/code]
+[code error]
+invalid-nesting 4
+[/code]
+
+h3. A name without an address is an error {#links-named-no-address}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide:
+[/links]
+[/code]
+[code error]
+invalid-nesting 4
+[/code]
+
+h3. Whitespace inside an address is an error {#links-named-address-space}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: /my guide
+[/links]
+[/code]
+[code error]
+invalid-nesting 4
+[/code]
+
+h3. A footnote name is an error {#links-named-reserved-name}
+[code om]
+Text.
+
+[links]
+fn1: /guide
+[/links]
+[/code]
+[code error]
+invalid-nesting 4
+[/code]
+
+h3. An unsafe address is an error {#links-named-unsafe}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: javascript:alert(1)
+[/links]
+[/code]
+[code error]
+unsafe-url 4
+[/code]
+
+h3. Content after the block is an error {#links-named-content-after}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: https://example.com/guide
+[/links]
+
+More text.
+[/code]
+[code error]
+links-block-misplaced 7
+[/code]
+
+h3. A second block is an error {#links-named-second-block}
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: https://example.com/guide
+[/links]
+
+[links]
+other: /other
+[/links]
+[/code]
+[code error]
+links-block-misplaced 7
+[/code]
+
+h3. The block is not allowed in a container {#links-named-in-more}
+[code om]
+[more Title]
+[links]
+guide: /guide
+[/links]
+[/more]
+[/code]
+[code error]
+invalid-nesting 2
+[/code]
+
+h3. Allowed in the standard profile {#links-named-profile-standard}
+; profile
+: standard
+[code om]
+[Guide]:[guide]
+
+[links]
+guide: https://example.com/guide
+[/links]
+[/code]
+[code html]
+<p><a href="https://example.com/guide">Guide</a></p>
+[/code]
+
+h3. A reference is an error in the basic profile {#links-named-profile-basic}
+; profile
+: basic
+[code om]
+Text.
+[Guide]:[guide]
+[/code]
+[code error]
+feature-not-in-profile 2
+[/code]
+
+h3. The block is an error in the basic profile {#links-named-profile-basic-block}
+; profile
+: basic
+[code om]
+[links]
+guide: /guide
+[/links]
+[/code]
+[code error]
+feature-not-in-profile 1
+[/code]

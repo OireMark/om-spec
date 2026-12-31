@@ -40,7 +40,7 @@ bytes ─▶ 1 Decode ─▶ 2 Lines ─▶ 3 Scan (blocks + inlines, one pass) 
 
 ### 3. Scan
 
-One pass over the lines with a stack of open containers (`[more]`, `[quote]`, `[note]`, `[def]`, block `[lang]`, `[fn]`) and at most one open leaf (paragraph, list, definition list, table, short quote).
+One pass over the lines with a stack of open containers (`[more]`, `[quote]`, `[note]`, `[def]`, `[table]`, block `[lang]`, `[fn]`, `[links]`) and at most one open leaf (paragraph, list, definition list, table, short quote).
 
 For each line:
 
@@ -49,11 +49,11 @@ For each line:
 3. **Check the profile** for the construct found. A disallowed feature raises `feature-not-in-profile` here.
 4. **Check nesting** against the innermost container's allow-list (spec Section 21).
 5. **Apply it:** continue the open leaf, close it, open a new block, or close a container.
-6. **Parse the inline content** of the line immediately (see Inline Parsing). For a list item, first take a task box off the front of its content: exactly `[ ]` or `[x]`, followed by a space and more content (spec Section 9). Continuation lines are not checked for one.
+6. **Parse the inline content** of the line immediately (see Inline Parsing). For a list item, first take a task box off the front of its content: `[ ]` or `[x]`, with any extra spaces or tabs inside it, followed by whitespace and more content (spec Section 9). Continuation lines are not checked for one.
 
 #### Line Classification
 
-Leading whitespace is ignored for all of these. Test in this order; the first match wins.
+Leading whitespace is ignored for all of these. "Followed by a space" means one or more spaces or tabs, which are dropped with the marker (spec Section 2). Test in this order; the first match wins.
 
 | Order | Line looks like | Classified as |
 |-------|-----------------|---------------|
@@ -61,7 +61,7 @@ Leading whitespace is ignored for all of these. Test in this order; the first ma
 | 2 | `[comment]` | Comment start |
 | 3 | `[/tag]` alone | Closing tag (`mismatched-tag` if it closes nothing or the wrong block) |
 | 4 | `[code lang]` or a fence of 3+ backticks | Code block start |
-| 5 | Other block tag alone: `[meta]`, `[quote ...]`, `[note ...]`, `[more ...]`, `[def ...]`, `[fn]`, `[toc ...]`, `[lang xx]` | Container or block start |
+| 5 | Other block tag alone: `[meta]`, `[quote ...]`, `[note ...]`, `[more ...]`, `[def ...]`, `[table ...]`, `[fn]`, `[links]`, `[toc ...]`, `[lang xx]` | Container or block start |
 | 6 | Reserved tag (`[alert]`, `[verse]`, ...) | `reserved-tag` error |
 | 7 | `h1.` to `h6.` followed by a space | Heading |
 | 8 | Only 3 or more hyphens | Horizontal rule |
@@ -71,9 +71,9 @@ Leading whitespace is ignored for all of these. Test in this order; the first ma
 | 12 | `> ` or `>` alone | Short quote line |
 | 13 | Anything else | Text |
 
-Then, for text lines and inline content, check whether a block tag appears *after* other content on the line: that is `block-tag-mid-line`. (`[/lang]` is the exception; see spec Section 17.)
+Then, for text lines and inline content, check whether a block tag appears *after* other content on the line: that is `block-tag-mid-line`. (`[/lang]` is the exception; see spec Section 17. So is a name directly after `]:`, as in `[text]:[note]`; see spec Section 7.)
 
-A text line continues the open paragraph, list item, definition or short quote. Any other classification closes the open leaf first. A blank line closes it as well.
+A text line continues the open paragraph, list item or definition. It ends a short quote or a table and starts a new paragraph. Any other classification closes the open leaf first, unless it continues that leaf (the next item, row, definition or `>` line). A blank line closes it as well.
 
 #### When Errors Become Certain
 
@@ -83,8 +83,11 @@ The scanner raises an error on the line where it becomes certain, which is not a
 |-------|-----------------|---------|
 | `unclosed-block` | At the end of the enclosing container, or of the document | The opening line |
 | `term-without-definition` | At the line after the term that is not a term or definition | The term's line |
-| `footnote-block-misplaced` | At the first content after `[/fn]` | That content |
+| `footnote-block-misplaced` | At the first content after `[/fn]` that is not `[links]` | That content |
+| `links-block-misplaced` | At the first content after `[/links]` that is not `[fn]` | That content |
+| `invalid-span` (row span past the header rows) | At the first row that is not a header row | The row with the span |
 | `invalid-span` (row span past the end) | When the table ends | The row with the span |
+| `table-without-rows` | At `[/table]` | The opening line |
 | `duplicate-id` | At the second heading with that custom ID | That heading |
 
 All other errors are certain on the line they report. If two errors become certain on the same line, report the one listed first in the spec's error table.
@@ -109,7 +112,7 @@ All IDs share one namespace (spec Section 3).
 1. **Reserve** every custom heading ID and every footnote ID: `fnN` for each definition, and `fnrefN`, `fnrefN-2`, ... for each reference. Footnote reference IDs are numbered in document order.
 2. **Generate**, in document order, the IDs for headings without a custom ID (slugs), titled notes (`note-N`) and titled tables of contents (`toc-N`). If a candidate is taken, try `-2`, `-3`, ... until one is free.
 
-Slugs are made from the heading's inline tree, not its source text: take the text of every node, use link text but not URLs, and keep the text of code spans.
+Slugs are made from the heading's inline tree, not its source text: take the text of every node, use link text but not URLs, use the alt text of images, keep the text of code spans, and skip footnote references. This runs before names and footnotes are resolved, so an undefined one makes no difference.
 
 Two platform traps when making slugs:
 
@@ -121,7 +124,8 @@ Unicode character tables differ slightly between platform versions. For letters 
 ### 6. Resolve
 
 - **Footnotes:** match references to definitions. A reference with no definition becomes literal text again and emits `footnote-undefined`. A definition with no reference emits `footnote-unused` and gets no back link. Sort definitions by label; give `value` to any label that doesn't follow the previous one.
-- **Tables of contents:** collect every heading in the document (including those inside `[more]`) and filter by range. Without a range, first leave out the title (the document's only h1, if it comes before every other heading), then keep the two highest levels among the remaining headings. Nest each heading under the nearest preceding heading of a higher level. Reduce links in heading text to their text.
+- **Named addresses:** give every link, image and quote source that uses a name its address. If the name is not defined, turn a link or image back into literal text around its content, drop a quote source, and emit `link-undefined`. Emit `link-unused` for every definition without a reference. The addresses themselves are checked for `unsafe-url` in the scan, on their own lines in `[links]`.
+- **Tables of contents:** collect every heading in the document (including those inside `[more]`) and filter by range. Without a range, first leave out the title (the document's only h1, if it comes before every other heading), then keep the two highest levels among the remaining headings. Nest each heading under the nearest preceding heading of a higher level. Reduce links in heading text to their text and leave out footnote references, defined or not.
 - **Warnings** collected during the scan are kept in document order.
 
 ### 7. Render
@@ -134,7 +138,7 @@ Inline parsing works on one line's content at a time (a paragraph line, a list i
 
 1. **Code spans.** Scan for backtick runs. A run opens a span that closes at the next run of the same length on the same line. A backslash-escaped backtick outside a span can't open one. The rest of the line is split into code tokens and text segments.
 2. **Escapes.** In the text segments, turn `\` + ASCII punctuation into literal-character tokens that can never act as markers or brackets. Turn `\ ` into a non-breaking space. Any other backslash is literal.
-3. **Bracketed constructs.** Find links, images, footnote references and inline `[lang]` spans, matching brackets while respecting escapes. Apply the URL termination rules (spec Section 7). The text inside a link or `[lang]` span is a separate scope: run step 4 on it on its own.
+3. **Bracketed constructs.** Find links, images, footnote references and inline `[lang]` spans, matching brackets while respecting escapes. Apply the URL termination rules (spec Section 7). After a `:`, a bracketed name is a named address. A link, self-link or footnote reference found inside link text raises `nested-link`. The text inside a link or `[lang]` span is a separate scope: run step 4 on it on its own.
 4. **Markers.** One left-to-right pass with a stack of open spans:
    - Recognize a marker only as a run of exactly its defined length (`__`, `==`, or a single character). Longer runs are literal.
    - Check the boundary conditions using the neighboring characters. A code span, link, image or footnote reference next to a marker counts as punctuation.
@@ -160,13 +164,13 @@ at the end of the table:
     if any counter is still > 0: invalid-span, reported on the row with that span
 ```
 
-The first row sets the width. A header row is the first row if all of its cells are `||`. Alignment comes from header cells and applies to every column a header cell covers. Body cells take the alignment of the column they start in.
+The first row sets the width. The header rows are the leading rows whose written cells are all `||`. At the first other row, any counter still > 0 is an `invalid-span` on the header row with that span. Keep the current alignment per column: a marker on a header cell sets it for every column the cell covers, and every other cell takes the alignment of the column it starts in. An empty `||` cell becomes a data cell.
 
 ## Data Model
 
 Every node records the line it starts on.
 
-**Document:** effective profile, meta values, block list, footnote definitions, warnings.
+**Document:** effective profile, meta values, block list, footnote definitions, named addresses, warnings.
 
 **Block nodes:**
 
@@ -177,19 +181,19 @@ Every node records the line it starts on.
 | `List` | ordered or not, start number, type hint, items |
 | `ListItem` | explicit value or none, task state (none, open or done), inline content, nested lists |
 | `DefinitionList` | entries: terms, short definitions, long `[def]` definitions |
-| `Table` | header row or none, rows of cells (header or data, scope, colspan, rowspan, alignment, inline content) |
+| `Table` | caption (inline content) or none, number of header rows, rows of cells (header or data, scope, colspan, rowspan, alignment, inline content) |
 | `CodeBlock` | language or none, literal text |
-| `Quote` | author (inline content) or none, source URL or none, blocks |
+| `Quote` | author (inline content) or none, source (URL or name) or none, blocks |
 | `ShortQuote` | paragraphs |
 | `More` | title (inline content), blocks |
 | `Note` | title (inline content) or none, ID, blocks |
-| `LangBlock` | language code, blocks |
+| `LangBlock` | language code, direction if it differs from the surrounding text, blocks |
 | `TableOfContents` | level range or none, title or none, ID |
 | `HorizontalRule` | — |
 
-Footnote definitions are kept on the document, not in the block list.
+Footnote definitions and named addresses are kept on the document, not in the block list.
 
-**Inline nodes:** `Text`, `LineBreak`, `Strong`, `Emphasis`, `Underline`, `Deleted`, `Inserted`, `Subscript`, `Superscript`, `Keyboard`, `Highlight`, `Code`, `Link` (URL, mention flag, content), `Image` (source, plain alt text, width, height), `FootnoteReference` (label, plus its source text in case it turns out to be undefined), `LangSpan` (code, content).
+**Inline nodes:** `Text`, `LineBreak`, `Strong`, `Emphasis`, `Underline`, `Deleted`, `Inserted`, `Subscript`, `Superscript`, `Keyboard`, `Highlight`, `Code`, `Link` (URL or name, mention flag, content), `Image` (source URL or name, plain alt text, width, height), `FootnoteReference` (label, plus its source text in case it turns out to be undefined), `LangSpan` (code, direction if it differs from the surrounding text, content).
 
 ## Errors and Warnings
 
@@ -233,7 +237,7 @@ Include the spec repository as a pinned dependency (a git submodule, or a copy a
 - **Nesting depth:** containers and list levels together may nest at most 16 deep; the 17th level is a `nesting-too-deep` error (spec Section 21). Check the depth when opening a container or list level. This also bounds recursion in the renderer.
 - **Input size** is left to the calling application. Document this in each implementation's README.
 - **Escaping:** only the renderer writes HTML, and it escapes every text node and attribute value.
-- **Unsafe URLs:** check every URL (links, self-links, images, quote sources) for the `javascript:`, `vbscript:` and `data:` schemes in any letter case, and for ASCII control characters, and raise `unsafe-url` (spec Section 7). Do this check in the parser, not the renderer, so the error is found in document order.
+- **Unsafe URLs:** check every URL (links, self-links, images, quote sources, addresses in `[links]`) for the `javascript:`, `vbscript:` and `data:` schemes in any letter case, and for ASCII control characters, and raise `unsafe-url` (spec Section 7). Do this check in the parser, not the renderer, so the error is found in document order.
 
 ## Porting Checklist
 
@@ -244,7 +248,7 @@ Build in this order. Each step unlocks a group of test files.
 3. Headings and IDs (`03`)
 4. Block scanner and containers: notes, quotes, `[more]`, code blocks, comments, horizontal rules (`02`, `10`, `12` to `14`, `19` to `21`)
 5. Lists and definition lists (`09`, `15`)
-6. Links and images (`07`, `08`)
+6. Links, images and named addresses (`07`, `08`)
 7. Tables (`11`)
 8. Meta, `[lang]`, footnotes, table of contents (`01`, `16` to `18`)
 9. Profiles and the remaining parsing rules (`22`, `23`)

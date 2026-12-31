@@ -474,3 +474,81 @@ h3. Not allowed in the standard profile {#toc-profile-standard}
 [code error]
 feature-not-in-profile 1
 [/code]
+
+h2. Footnote references, images and named addresses in headings
+
+h3. A footnote reference is left out {#toc-footnote}
+[code om]
+[toc]
+
+h2. Results[fn1]
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<nav class="toc" role="doc-toc">
+<ol>
+<li><a href="#results">Results</a></li>
+</ol>
+</nav>
+<h2 id="results">Results<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup></h2>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. An undefined footnote reference is left out too {#toc-footnote-undefined}
+[code om]
+[toc]
+
+h2. Results[fn1]
+[/code]
+[code html]
+<nav class="toc" role="doc-toc">
+<ol>
+<li><a href="#results">Results</a></li>
+</ol>
+</nav>
+<h2 id="results">Results[fn1]</h2>
+[/code]
+[code warnings]
+footnote-undefined 3
+[/code]
+
+h3. An image is kept {#toc-image}
+[code om]
+[toc]
+
+h2. ![Oire logo]:logo.png
+[/code]
+[code html]
+<nav class="toc" role="doc-toc">
+<ol>
+<li><a href="#oire-logo"><img src="logo.png" alt="Oire logo"></a></li>
+</ol>
+</nav>
+<h2 id="oire-logo"><img src="logo.png" alt="Oire logo"></h2>
+[/code]
+
+h3. A link with a named address is reduced to its text {#toc-link-named}
+[code om]
+[toc]
+
+h2. The [guide]:[guide]
+
+[links]
+guide: /guide
+[/links]
+[/code]
+[code html]
+<nav class="toc" role="doc-toc">
+<ol>
+<li><a href="#the-guide">The guide</a></li>
+</ol>
+</nav>
+<h2 id="the-guide">The <a href="/guide">guide</a></h2>
+[/code]
