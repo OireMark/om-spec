@@ -121,7 +121,7 @@ Unicode character tables differ slightly between platform versions. For letters 
 ### 6. Resolve
 
 - **Footnotes:** match references to definitions. A reference with no definition becomes literal text again and emits `footnote-undefined`. A definition with no reference emits `footnote-unused` and gets no back link. Sort definitions by label; give `value` to any label that doesn't follow the previous one.
-- **Tables of contents:** collect every heading in the document (including those inside `[more]`), filter by range, and nest each heading under the nearest preceding heading of a higher level. Reduce links in heading text to their text.
+- **Tables of contents:** collect every heading in the document (including those inside `[more]`) and filter by range. Without a range, first leave out the title (the document's only h1, if it comes before every other heading), then keep the two highest levels among the remaining headings. Nest each heading under the nearest preceding heading of a higher level. Reduce links in heading text to their text.
 - **Warnings** collected during the scan are kept in document order.
 
 ### 7. Render
@@ -184,7 +184,7 @@ Every node records the line it starts on.
 | `More` | title (inline content), blocks |
 | `Note` | title (inline content) or none, ID, blocks |
 | `LangBlock` | language code, blocks |
-| `TableOfContents` | level range, title or none, ID |
+| `TableOfContents` | level range or none, title or none, ID |
 | `HorizontalRule` | — |
 
 Footnote definitions are kept on the document, not in the block list.
