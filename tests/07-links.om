@@ -995,3 +995,114 @@ guide: /guide
 [code error]
 feature-not-in-profile 1
 [/code]
+
+h2. Tag Names as Link Text
+
+h3. A reserved tag name as link text {#links-tag-name-reserved}
+[code om]
+[video]:https://example.com/x
+[/code]
+[code html]
+<p><a href="https://example.com/x">video</a></p>
+[/code]
+
+h3. Block tag names as link text {#links-tag-name-block}
+[code om]
+[note]:https://example.com/x
+[table]:https://example.com/x
+[links]:https://example.com/x
+[/code]
+[code html]
+<p><a href="https://example.com/x">note</a><br>
+<a href="https://example.com/x">table</a><br>
+<a href="https://example.com/x">links</a></p>
+[/code]
+
+h3. A tag name as link text inside a sentence {#links-tag-name-mid-line}
+[code om]
+Watch the [video]:https://example.com/x or the [note]:https://example.com/x.
+[/code]
+[code html]
+<p>Watch the <a href="https://example.com/x">video</a> or the <a href="https://example.com/x">note</a>.</p>
+[/code]
+
+h3. A tag name with a named address {#links-tag-name-named}
+[code om]
+See the [note]:[note].
+
+[links]
+note: /remark
+[/links]
+[/code]
+[code html]
+<p>See the <a href="/remark">note</a>.</p>
+[/code]
+
+h3. Quote inside a sentence is a link {#links-tag-name-quote-mid-line}
+[code om]
+See this [quote]:https://example.com/x.
+[/code]
+[code html]
+<p>See this <a href="https://example.com/x">quote</a>.</p>
+[/code]
+
+h3. Quote with text after the address is a link {#links-tag-name-quote-text-after}
+[code om]
+[quote]:https://example.com/x is good.
+[/code]
+[code html]
+<p><a href="https://example.com/x">quote</a> is good.</p>
+[/code]
+
+h3. Quote alone on its line opens a quote {#links-tag-name-quote-alone}
+[code om]
+[quote]:https://example.com/x
+Text.
+[/quote]
+[/code]
+[code html]
+<blockquote cite="https://example.com/x">
+  <p>Text.</p>
+</blockquote>
+[/code]
+
+h3. A language span may begin with a colon {#links-tag-name-lang}
+[code om]
+Smile [lang fr]:-)[/lang] now.
+[/code]
+[code html]
+<p>Smile <span lang="fr">:-)</span> now.</p>
+[/code]
+
+h3. A footnote reference stays a reference {#links-tag-name-footnote}
+[code om]
+Claim[fn1]:https://example.com/x
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<p>Claim<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup>:https://example.com/x</p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. A colon without an address does not make a link {#links-tag-name-no-address}
+[code om]
+[note]: text
+[/code]
+[code error]
+block-tag-mid-line 1
+[/code]
+
+h3. A reserved tag without an address is still an error {#links-tag-name-reserved-no-address}
+[code om]
+[video]
+[/code]
+[code error]
+reserved-tag 1
+[/code]

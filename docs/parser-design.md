@@ -53,7 +53,7 @@ For each line:
 
 #### Line Classification
 
-Leading whitespace is ignored for all of these. "Followed by a space" means one or more spaces or tabs, which are dropped with the marker (spec Section 2). Test in this order; the first match wins.
+Leading whitespace is ignored for all of these. "Followed by a space" means one or more spaces or tabs, which are dropped with the marker (spec Section 2). Test in this order; the first match wins. A line that starts with a tag name used as link text (`[note]:url`, spec Section 7) is not a tag line and matches none of the tag rows; `[quote ...]:url` alone on its line is a quote.
 
 | Order | Line looks like | Classified as |
 |-------|-----------------|---------------|
@@ -71,7 +71,7 @@ Leading whitespace is ignored for all of these. "Followed by a space" means one 
 | 12 | `> ` or `>` alone | Short quote line |
 | 13 | Anything else | Text |
 
-Then, for text lines and inline content, check whether a block tag appears *after* other content on the line: that is `block-tag-mid-line`. (`[/lang]` is the exception; see spec Section 17. So is a name directly after `]:`, as in `[text]:[note]`; see spec Section 7.)
+Then, for text lines and inline content, check whether a block tag appears *after* other content on the line: that is `block-tag-mid-line`. (`[/lang]` is the exception; see spec Section 17. So are a name directly after `]:`, as in `[text]:[note]`, and a tag name used as link text, as in `[note]:url`; see spec Section 7.)
 
 A text line continues the open paragraph, list item or definition. It ends a short quote or a table and starts a new paragraph. Any other classification closes the open leaf first, unless it continues that leaf (the next item, row, definition or `>` line). A blank line closes it as well.
 
