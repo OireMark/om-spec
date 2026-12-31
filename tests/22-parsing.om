@@ -228,6 +228,36 @@ Text.
 reserved-tag 1
 [/code]
 
+h3. Table row {#parsing-reserved-row}
+[code om]
+[row]
+Text.
+[/row]
+[/code]
+[code error]
+reserved-tag 1
+[/code]
+
+h3. Table cell {#parsing-reserved-cell}
+[code om]
+Opens: [cell]9:00[/cell]
+[/code]
+[code error]
+reserved-tag 1
+[/code]
+
+h3. A reserved tag in a container that does not allow blocks {#parsing-reserved-in-table}
+[code om]
+[table Opening hours]
+[row]
+Text.
+[/row]
+[/table]
+[/code]
+[code error]
+reserved-tag 2
+[/code]
+
 h3. Endnote reference {#parsing-reserved-endnote-ref}
 [code om]
 A claim[en1].
