@@ -285,3 +285,41 @@ h2. Heading
 [code html]
 <h2 id="heading">Heading</h2>
 [/code]
+
+h2. Images and footnote references in generated IDs
+
+h3. A footnote reference is left out of the slug {#headings-slug-footnote}
+[code om]
+h2. Results[fn1]
+
+[fn]
+1. Source.
+[/fn]
+[/code]
+[code html]
+<h2 id="results">Results<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup></h2>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">Source. <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. An undefined footnote reference is left out too {#headings-slug-footnote-undefined}
+[code om]
+h2. Results[fn1]
+[/code]
+[code html]
+<h2 id="results">Results[fn1]</h2>
+[/code]
+[code warnings]
+footnote-undefined 1
+[/code]
+
+h3. Image alt text is used in the slug {#headings-slug-image}
+[code om]
+h2. ![Oire logo]:logo.png
+[/code]
+[code html]
+<h2 id="oire-logo"><img src="logo.png" alt="Oire logo"></h2>
+[/code]

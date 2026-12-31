@@ -1038,13 +1038,47 @@ h3. Empty brackets are literal {#lists-task-empty-brackets}
 </ul>
 [/code]
 
-h3. Two spaces in the brackets are literal {#lists-task-two-spaces}
+h3. Extra spaces in an open box are ignored {#lists-task-spaces-open}
 [code om]
-* [  ] Item
+* [       ] Item
 [/code]
 [code html]
 <ul>
-  <li>[  ] Item</li>
+  <li><input type="checkbox" aria-label="📝" disabled> Item</li>
+</ul>
+[/code]
+
+h3. Extra spaces around the x are ignored {#lists-task-spaces-done}
+[code om]
+* [ x] One
+* [x  ] Two
+* [   x ] Three
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> One</li>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Two</li>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Three</li>
+</ul>
+[/code]
+
+h3. Extra spaces around the box are ignored {#lists-task-spaces-around}
+[code om]
+*    [x]       Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. A spaced box without a following space is a link {#lists-task-spaces-link}
+[code om]
+* [ x ]:https://example.com
+[/code]
+[code html]
+<ul>
+  <li><a href="https://example.com"> x </a></li>
 </ul>
 [/code]
 
@@ -1373,14 +1407,14 @@ h3. An escaped space in the brackets is literal {#lists-task-escaped-space}
 </ul>
 [/code]
 
-h3. A tab in the brackets is literal {#lists-task-tab}
+h3. A tab in the brackets makes an open box {#lists-task-tab}
 The input is `* [`, a tab, then `] Item`.
 [code hex]
 2A 20 5B 09 5D 20 49 74 65 6D
 [/code]
 [code html]
 <ul>
-  <li>[&#9;] Item</li>
+  <li><input type="checkbox" aria-label="📝" disabled> Item</li>
 </ul>
 [/code]
 
