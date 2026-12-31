@@ -890,6 +890,521 @@ h3. Hint without a following space is not a list {#lists-hint-no-space}
 <p>#(A)First</p>
 [/code]
 
+h2. Task items
+
+h3. Open, completed and ordinary items {#lists-task-basic}
+[code om]
+* [ ] Buy milk
+* [x] Call mom
+* An ordinary item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Buy milk</li>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Call mom</li>
+  <li>An ordinary item</li>
+</ul>
+[/code]
+
+h3. Hyphen marker {#lists-task-hyphen}
+[code om]
+- [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. Hash and explicit numbers {#lists-task-numbered}
+[code om]
+# [ ] One
+2. [x] Two
+[/code]
+[code html]
+<ol>
+  <li><input type="checkbox" aria-label="📝" disabled> One</li>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Two</li>
+</ol>
+[/code]
+
+h3. Task box after a style hint {#lists-task-hint}
+[code om]
+#(A) [ ] One
+# [x] Two
+[/code]
+[code html]
+<ol type="A">
+  <li><input type="checkbox" aria-label="📝" disabled> One</li>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Two</li>
+</ol>
+[/code]
+
+h3. Formatting after the box {#lists-task-formatting}
+[code om]
+* [x] *Bold* and [a link]:https://example.com
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> <strong>Bold</strong> and <a href="https://example.com">a link</a></li>
+</ul>
+[/code]
+
+h3. A task item continues on the next line {#lists-task-continuation}
+[code om]
+* [ ] Call mom
+in the evening
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Call mom<br>
+  in the evening</li>
+</ul>
+[/code]
+
+h3. Subtasks do not change the parent {#lists-task-subtasks}
+[code om]
+* [ ] Release
+** [x] Write the changelog
+** [x] Build the installer
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Release
+    <ul>
+      <li><input type="checkbox" aria-label="📝" checked disabled> Write the changelog</li>
+      <li><input type="checkbox" aria-label="📝" checked disabled> Build the installer</li>
+    </ul>
+  </li>
+</ul>
+[/code]
+
+h3. A completed parent keeps its state {#lists-task-parent-done}
+[code om]
+* [x] Release
+** [x] Write the changelog
+** [ ] Build the installer
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Release
+    <ul>
+      <li><input type="checkbox" aria-label="📝" checked disabled> Write the changelog</li>
+      <li><input type="checkbox" aria-label="📝" disabled> Build the installer</li>
+    </ul>
+  </li>
+</ul>
+[/code]
+
+h3. A box without text is literal {#lists-task-no-text}
+[code om]
+* [ ]
+* [x]
+[/code]
+[code html]
+<ul>
+  <li>[ ]</li>
+  <li>[x]</li>
+</ul>
+[/code]
+
+h3. A box without a following space is literal {#lists-task-no-space}
+[code om]
+* [x]Item
+[/code]
+[code html]
+<ul>
+  <li>[x]Item</li>
+</ul>
+[/code]
+
+h3. Uppercase X is literal {#lists-task-uppercase}
+[code om]
+* [X] Item
+[/code]
+[code html]
+<ul>
+  <li>[X] Item</li>
+</ul>
+[/code]
+
+h3. Empty brackets are literal {#lists-task-empty-brackets}
+[code om]
+* [] Item
+[/code]
+[code html]
+<ul>
+  <li>[] Item</li>
+</ul>
+[/code]
+
+h3. Two spaces in the brackets are literal {#lists-task-two-spaces}
+[code om]
+* [  ] Item
+[/code]
+[code html]
+<ul>
+  <li>[  ] Item</li>
+</ul>
+[/code]
+
+h3. A link with the text x is a link {#lists-task-link}
+[code om]
+* [x]:https://example.com
+[/code]
+[code html]
+<ul>
+  <li><a href="https://example.com">x</a></li>
+</ul>
+[/code]
+
+h3. Escaped box is literal {#lists-task-escaped}
+[code om]
+* \[x] Item
+[/code]
+[code html]
+<ul>
+  <li>[x] Item</li>
+</ul>
+[/code]
+
+h3. Only the first box counts {#lists-task-second-box}
+[code om]
+* [ ] [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> [x] Item</li>
+</ul>
+[/code]
+
+h3. A box later in the item is literal {#lists-task-mid-item}
+[code om]
+* Item [x] text
+[/code]
+[code html]
+<ul>
+  <li>Item [x] text</li>
+</ul>
+[/code]
+
+h3. A box on a continuation line is literal {#lists-task-continuation-box}
+[code om]
+* Item
+[x] text
+[/code]
+[code html]
+<ul>
+  <li>Item<br>
+  [x] text</li>
+</ul>
+[/code]
+
+h3. A box in a paragraph is literal {#lists-task-paragraph}
+[code om]
+[x] Not a task
+[/code]
+[code html]
+<p>[x] Not a task</p>
+[/code]
+
+h3. A box in a short form quote is literal {#lists-task-quote}
+[code om]
+> [x] Not a task
+[/code]
+[code html]
+<blockquote>
+<p>[x] Not a task</p>
+</blockquote>
+[/code]
+
+h3. A box in a table cell is literal {#lists-task-table}
+[code om]
+| [x] a | [ ] b |
+[/code]
+[code html]
+<table>
+  <tbody>
+    <tr><td>[x] a</td><td>[ ] b</td></tr>
+  </tbody>
+</table>
+[/code]
+
+h3. A box in a definition is literal {#lists-task-definition}
+[code om]
+; Term
+: [x] Not a task
+[/code]
+[code html]
+<dl>
+  <dt>Term</dt>
+  <dd>[x] Not a task</dd>
+</dl>
+[/code]
+
+h3. A box in a footnote definition is literal {#lists-task-footnote}
+[code om]
+A claim[fn1].
+
+[fn]
+1. [x] Not a task
+[/fn]
+[/code]
+[code html]
+<p>A claim<sup><a href="#fn1" id="fnref1" role="doc-noteref">1</a></sup>.</p>
+<section class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn1">[x] Not a task <a href="#fnref1" role="doc-backlink">↩</a></li>
+  </ol>
+</section>
+[/code]
+
+h3. Label from the parser configuration {#lists-task-label-option}
+; task-label
+: Done
+[code om]
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="Done" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. Label from meta {#lists-task-label-meta}
+[code om]
+[meta]
+task-label: Готово
+[/meta]
+
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="Готово" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. Label from meta wins over the configuration {#lists-task-label-meta-wins}
+; task-label
+: Done
+[code om]
+[meta]
+task-label: Готово
+[/meta]
+
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="Готово" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. An empty label in meta counts as not set {#lists-task-label-meta-empty}
+[code om]
+[meta]
+task-label:
+[/meta]
+
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. An empty label in meta falls back to the configuration {#lists-task-label-meta-empty-option}
+; task-label
+: Done
+[code om]
+[meta]
+task-label:
+[/meta]
+
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="Done" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. The label is plain text {#lists-task-label-plain}
+[code om]
+[meta]
+task-label: *Done* & "ready"
+[/meta]
+
+* [x] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="*Done* &amp; &quot;ready&quot;" checked disabled> Item</li>
+</ul>
+[/code]
+
+h3. Task items are allowed in the basic profile {#lists-task-profile-basic}
+; profile
+: basic
+[code om]
+* [ ] Item
+[/code]
+[code html]
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Item</li>
+</ul>
+[/code]
+
+h3. Subtasks by ancestry path {#lists-task-nested-mixed}
+[code om]
+# [ ] Release
+#* [x] Write the changelog
+#* Ordinary subitem
+[/code]
+[code html]
+<ol>
+  <li><input type="checkbox" aria-label="📝" disabled> Release
+    <ul>
+      <li><input type="checkbox" aria-label="📝" checked disabled> Write the changelog</li>
+      <li>Ordinary subitem</li>
+    </ul>
+  </li>
+</ol>
+[/code]
+
+h3. Subtasks with nested explicit numbers {#lists-task-nested-explicit}
+[code om]
+1. [ ] Release
+1.1. [x] Write the changelog
+[/code]
+[code html]
+<ol>
+  <li><input type="checkbox" aria-label="📝" disabled> Release
+    <ol>
+      <li><input type="checkbox" aria-label="📝" checked disabled> Write the changelog</li>
+    </ol>
+  </li>
+</ol>
+[/code]
+
+h3. A task under an ordinary item {#lists-task-nested-in-ordinary}
+[code om]
+* Release
+** [ ] Write the changelog
+[/code]
+[code html]
+<ul>
+  <li>Release
+    <ul>
+      <li><input type="checkbox" aria-label="📝" disabled> Write the changelog</li>
+    </ul>
+  </li>
+</ul>
+[/code]
+
+h3. A subtask with no parent is an error {#lists-task-nested-orphan}
+[code om]
+** [ ] Subtask
+[/code]
+[code error]
+invalid-nesting 1
+[/code]
+
+h3. A number jump on a task {#lists-task-number-jump}
+[code om]
+1. [x] One
+5. [ ] Five
+[/code]
+[code html]
+<ol>
+  <li><input type="checkbox" aria-label="📝" checked disabled> One</li>
+  <li value="5"><input type="checkbox" aria-label="📝" disabled> Five</li>
+</ol>
+[/code]
+[code warnings]
+list-number-jump 2
+[/code]
+
+h3. A task item ends a paragraph {#lists-task-interrupt-paragraph}
+[code om]
+To do:
+* [ ] Item
+[/code]
+[code html]
+<p>To do:</p>
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Item</li>
+</ul>
+[/code]
+
+h3. Tasks inside a note {#lists-task-in-note}
+[code om]
+[note]
+* [ ] Item
+[/note]
+[/code]
+[code html]
+<div role="note" class="note">
+<ul>
+  <li><input type="checkbox" aria-label="📝" disabled> Item</li>
+</ul>
+</div>
+[/code]
+
+h3. A box in a code span is code {#lists-task-code-span}
+[code om]
+* `[x]` Item
+[/code]
+[code html]
+<ul>
+  <li><code>[x]</code> Item</li>
+</ul>
+[/code]
+
+h3. An escaped space in the brackets is literal {#lists-task-escaped-space}
+[code om]
+* [\ ] Item
+[/code]
+[code html]
+<ul>
+  <li>[&nbsp;] Item</li>
+</ul>
+[/code]
+
+h3. A tab in the brackets is literal {#lists-task-tab}
+The input is `* [`, a tab, then `] Item`.
+[code hex]
+2A 20 5B 09 5D 20 49 74 65 6D
+[/code]
+[code html]
+<ul>
+  <li>[&#9;] Item</li>
+</ul>
+[/code]
+
+h3. A box followed only by spaces is literal {#lists-task-trailing-spaces}
+The input is `* [x]` followed by two spaces.
+[code hex]
+2A 20 5B 78 5D 20 20
+[/code]
+[code html]
+<ul>
+  <li>[x]</li>
+</ul>
+[/code]
+
+h3. Task items are not allowed in the inline profile {#lists-task-profile-inline}
+; profile
+: inline
+[code om]
+* [ ] Item
+[/code]
+[code error]
+feature-not-in-profile 1
+[/code]
+
 h2. Termination
 
 h3. Blank line separates two bulleted lists {#lists-blank-line-bullets}
