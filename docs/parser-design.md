@@ -116,7 +116,7 @@ Slugs are made from the heading's inline tree, not its source text: take the tex
 
 Two platform traps when making slugs:
 
-- **Lowercasing must ignore the locale.** Use `mb_strtolower` (PHP), `ToLowerInvariant` (C#), `lowercase()` with `Locale.ROOT` (Kotlin), `toLowerCase()` (JS) and `str.lower()` (Python), never a call that depends on the machine's language setting.
+- **Lowercase one character at a time, with the simple mapping.** Calls that lowercase a whole string can look at neighboring characters (a final `Σ` becomes `ς` in PHP, JavaScript and Python, but not in C#) or depend on the machine's language setting. Use `mb_convert_case` with `MB_CASE_LOWER_SIMPLE` (PHP), `Rune.ToLowerInvariant` (C#), `Character.toLowerCase(codePoint)` (Kotlin), or `toLowerCase()` (JS) and `lower()` (Python) on each code point separately. In C#, JavaScript and Python, map `İ` (U+0130) to `i` yourself: C# leaves it unchanged, and the other two add a combining dot. It is the only letter that needs this.
 - **Normalize to NFC first**, with `Normalizer::normalize` (PHP intl), `string.Normalize()` (C#), `String.prototype.normalize('NFC')` (JS), `unicodedata.normalize` (Python) or `java.text.Normalizer` (Kotlin).
 
 Unicode character tables differ slightly between platform versions. For letters added in recent Unicode versions, implementations can disagree until their platforms catch up. The tests avoid such characters.
@@ -214,7 +214,7 @@ Use the same names everywhere, adapted to each language's conventions:
 
 Core operations:
 
-- **Create** a parser with a profile or a custom feature set (default: `full`), plus options: the footnote back-link symbol (default `↩`), the task checkbox label (default `📝`), and any off-by-default extras the spec allows (typographic replacement, opening web links in a new window).
+- **Create** a parser with a profile or a custom feature set (default: `full`), plus options: the footnote back-link symbol (default `↩`), the task checkbox label (default `📝`), and any off-by-default extras the spec allows (typographic replacement, opening web links in a new window, a custom function for heading IDs).
 - **`parse(input)`** returns the `Document` tree, or raises the first error.
 - **`toHtml(input)`** is a shortcut that parses and renders, returning the HTML and the warnings.
 - **`HtmlRenderer.render(document)`** renders a tree.

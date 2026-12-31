@@ -244,8 +244,34 @@ h2. Мій йой
 <h2 id="мій-йой">Мій йой</h2>
 [/code]
 
+h3. Lowercasing ignores the position in the word {#headings-slug-final-sigma}
+Each character is lowercased on its own, so a final "Σ" becomes "σ", not "ς".
+[code om]
+h2. ΟΔΟΣ
+[/code]
+[code html]
+<h2 id="οδοσ">ΟΔΟΣ</h2>
+[/code]
+
+h3. A lowercase final sigma is kept {#headings-slug-final-sigma-lowercase}
+[code om]
+h2. Οδός
+[/code]
+[code html]
+<h2 id="οδός">Οδός</h2>
+[/code]
+
+h3. Capital I with a dot becomes a plain i {#headings-slug-dotted-i}
+The simple mapping of "İ" (U+0130) is "i", without a combining dot.
+[code om]
+h2. İstanbul
+[/code]
+[code html]
+<h2 id="istanbul">İstanbul</h2>
+[/code]
+
 h3. Lowercasing ignores the locale {#headings-slug-locale-independent}
-The default Unicode mapping turns "I" into "i" on every system, never the Turkish dotless "ı".
+The simple Unicode mapping turns "I" into "i" on every system, never the Turkish dotless "ı".
 [code om]
 h2. ISTANBUL
 [/code]
